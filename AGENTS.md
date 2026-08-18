@@ -10,7 +10,7 @@ cd tests-java-gradle-junit5-allure3-selenide
 ./gradlew test -Denv=multistack_ci -DincludeTags=e2e -DexcludeTags=screenshot,mock
 ```
 
-Нет `testE2e` и `@Tag("smoke")`. Срез = `@Tag("e2e")`. App: compose + gateway `:9821`, health `:8800`.
+Нет `testE2e` и `@Tag("smoke")`. Срез = `@Tag("e2e")`. App: Colima + `./scripts/stand-up-colima.sh`, gateway `:9821`, health `:8800`.
 
 ## Ограничения
 

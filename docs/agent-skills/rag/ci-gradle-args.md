@@ -18,7 +18,7 @@ tags: [gradle, tags, env]
 | `multistack_stage` | stage takeaway | [https://stage.ai-first.autotests.ai/](https://stage.ai-first.autotests.ai/) + `remoteUrl` хаба |
 | `multistack_prod` | prod takeaway (не матрица `/stack/…`) | [https://ai-first.autotests.ai/](https://ai-first.autotests.ai/) + `remoteUrl` хаба |
 
-Перед `multistack_ci`: `docker compose up -d --build` в корне takeaway. Health: `curl -sf http://localhost:8800/api/health`.
+Перед `multistack_ci`: `./scripts/stand-up-colima.sh` в корне takeaway (Colima + compose). Health: `curl -sf http://127.0.0.1:8800/api/health`.
 
 ## Команды
 

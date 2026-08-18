@@ -1,6 +1,6 @@
 # Домашка: один запрос — и стенд живой
 
-Нужен **Docker Desktop** (запущен) и аккаунт GitHub.
+Нужен **Colima** + Docker CLI (`brew install colima docker`) и аккаунт GitHub.
 
 1. Форкни https://github.com/qa-guru/ai-first-student-workspace (кнопка **Fork**). Не клонируй `qa-guru` напрямую.
 2. Cursor или VS Code + Cline: **Open Folder** → новая пустая папка.
@@ -32,10 +32,11 @@ docs/agent-skills/qa-smoke-debug/SKILL.md
 и только чанки docs/agent-skills/rag/ci-gradle-args.md, cfg-stands.md, allure-attach.md.
 Не читай всю папку rag/.
 
-3) В корне репо:
-docker compose up -d --build
-curl -sf http://localhost:8800/api/health
-UI: http://localhost:9821/ (не :9811)
+3) В корне репо (Colima, не Docker Desktop):
+./scripts/stand-up-colima.sh
+# или вручную: colima start && docker context use colima && docker compose up -d --build
+curl -sf http://127.0.0.1:8800/api/health
+UI: http://127.0.0.1:9821/ (не :9811)
 
 4) Учебный e2e (нет task testE2e, нет @Tag("smoke"), не full suite):
 cd tests-java-gradle-junit5-allure3-selenide

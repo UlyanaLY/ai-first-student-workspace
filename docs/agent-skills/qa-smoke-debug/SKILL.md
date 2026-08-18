@@ -27,9 +27,10 @@ RAG: `docs/agent-skills/rag/ci-gradle-args.md`, `allure-attach.md`, `cfg-stands.
 
 ## Prerequisites
 
-1. В **корне takeaway:** `docker compose up -d --build`
-2. `curl -sf http://localhost:8800/api/health`
-3. UI через gateway: `http://localhost:9821/` (не `:9811`)
+1. **Colima** (macOS): `./scripts/stand-up-colima.sh` в корне takeaway  
+   (или `colima start && docker context use colima && docker compose up -d --build`)
+2. `curl -sf http://127.0.0.1:8800/api/health`
+3. UI через gateway: `http://127.0.0.1:9821/` (не `:9811`)
 4. `cd tests-java-gradle-junit5-allure3-selenide`
 
 ---

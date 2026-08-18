@@ -27,9 +27,9 @@ RAG: `cfg-stands`, `cfg-env-profile`, `cfg-base-url`, `remote-selenoid`, `ci-gra
 ## A. Pipeline ≈ локальный CI (`multistack_ci`)
 
 ```bash
-docker compose up -d --build
-curl -sf http://localhost:8800/api/health
-# UI: http://localhost:9821/
+./scripts/stand-up-colima.sh
+curl -sf http://127.0.0.1:8800/api/health
+# UI: http://127.0.0.1:9821/
 
 cd tests-java-gradle-junit5-allure3-selenide
 ./gradlew test -Denv=multistack_ci -DincludeTags=e2e -DexcludeTags=screenshot,mock
