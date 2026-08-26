@@ -15,7 +15,7 @@ alwaysApply: false
 | prod | `-Denv=multistack_prod` | [https://ai-first.autotests.ai/](https://ai-first.autotests.ai/) + Selenoid; креды хаба не в git |
 
 - Любой прогон — с `-Denv=`. URL не хардкодить в тестах.
-- Перед ci: `docker compose up -d --build`. Health: `curl -sf http://localhost:8800/api/health`. UI: `http://localhost:9821/` (не `:9811`).
+- Перед ci: `./scripts/stand-up-colima.sh` (Colima). Health: `curl -sf http://127.0.0.1:8800/api/health`. UI: `http://127.0.0.1:9821/` (не `:9811`).
 - Prod без рабочего `-DremoteUrl` — не гонять.
 - На prod: не деструктивные сценарии (delete/drop) без явного OK.
 - «Зелёный только на localhost» ≠ готово к merge.

@@ -8,7 +8,7 @@
 # Fork на GitHub, затем:
 git clone https://github.com/<your-login>/ai-first-student-workspace.git
 cd ai-first-student-workspace
-docker compose up -d --build
+./scripts/stand-up-colima.sh   # Colima + compose (macOS)
 ```
 
 | Role | Folder |
@@ -18,10 +18,12 @@ docker compose up -d --build
 | Tests | `tests-java-gradle-junit5-allure3-selenide/` |
 
 ```bash
-curl -sf http://localhost:8800/api/health
-# UI same-origin (SPA + /api): http://localhost:9821/
-# UI container only:          http://localhost:9811/
+curl -sf http://127.0.0.1:8800/api/health
+# UI same-origin (SPA + /api): http://127.0.0.1:9821/
+# UI container only:          http://127.0.0.1:9811/
 ```
+
+Colima: `brew install colima docker`. Скрипт `./scripts/stand-up-colima.sh` поднимает VM, переключает `docker context use colima`, собирает compose и ждёт health.
 
 Tests (gateway already up):
 
